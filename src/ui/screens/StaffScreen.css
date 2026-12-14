@@ -1,0 +1,43 @@
+/* Панель «Персонал»: дополнения к .staff-* и .network-row из styles.css */
+.staff-ico { width: 40px; height: 40px; border-radius: var(--r); display: grid; place-items: center; flex: none; background: var(--accent-soft); color: var(--accent); }
+.staff-card h3 { font-size: 14.5px; }
+.staff-kv { font-size: 12.5px; gap: 4px 16px; }
+.staff-lock { display: flex; flex-direction: column; align-items: flex-start; }
+.staff-lock .btn { margin-top: var(--s2); }
+.staff-chip .av .ico { color: var(--accent); }
+
+.staff-net { gap: 4px; }
+.staff-net-row {
+  width: 100%; padding: 8px 10px; border-radius: var(--r); border: 1px solid var(--border); background: var(--surface-2);
+  color: inherit; text-align: left; cursor: pointer; font-size: 13px;
+}
+.staff-net-row:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+.staff-net-row.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-ring); }
+.staff-net .network-row { grid-template-columns: minmax(0, 1fr) 88px 120px; }
+.staff-net .network-row > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.staff-net > .network-row:not(.staff-net-row) { padding: 0 11px; }
+.staff-net-total { border-top: 1px dashed var(--border-strong); padding-top: 8px !important; margin-top: 4px; }
+
+@container panel (max-width: 440px) {
+  .staff-net .network-row { grid-template-columns: minmax(0, 1fr) 56px 96px; gap: 8px; }
+}
+
+/* Закупщик: настройки точки, ответственные за товары и журнал */
+.buyer-anchor { scroll-margin-top: 8px; }
+.buyer-form { display: flex; flex-direction: column; gap: var(--s3); }
+.buyer-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface-2); }
+.buyer-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; max-height: 240px; overflow: auto; padding: 2px; }
+.buyer-prod { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); cursor: pointer; font-size: 12.5px; }
+.buyer-prod.on { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: var(--accent-soft); }
+.buyer-prod input { accent-color: var(--accent); width: 16px; height: 16px; flex: none; margin: 0; }
+.buyer-qty { max-width: 320px; }
+.buyer-section { display: flex; flex-direction: column; gap: var(--s2); border-top: 1px dashed var(--border-strong); padding-top: var(--s3); }
+.buyer-section > summary { cursor: pointer; font-weight: 650; font-size: 14px; }
+.buyer-section h3 { font-size: 14px; }
+.buyer-log td { vertical-align: top; }
+.buyer-log td:first-child { white-space: nowrap; }
+.buyer-reason { color: var(--neg); margin-top: 3px; max-width: 260px; }
+@container panel (max-width: 520px) {
+  .buyer-row { flex-direction: row; align-items: flex-start; }
+  .buyer-qty { max-width: none; }
+}
